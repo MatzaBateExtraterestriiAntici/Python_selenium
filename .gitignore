@@ -1,7 +1,6 @@
 # files to skip
 __init__.py
 #.gitignore
-tests/firstTest.robot
 
 #test.calculationsPage/
 #test.commentsPage/
@@ -20,13 +19,14 @@ tests.modalsPage.egg-info/
 tests.navigation.egg-info/
 
 # drivers folder
-#drivers\
+drivers/sha512_sum
 
 # logs and other folders
 logs/
 build/
 dist/
 __pycache__/
+framework/
 
 # text document - not required
 usefull.txt
