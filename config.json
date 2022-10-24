@@ -1,0 +1,7 @@
+{
+	"browserToUse": "Chrome",
+	"locationOfWebDrivers": ".\\drivers\\",
+	"homeAddressToNavigateTo": "http://daguno.rf.gd/index.html",
+	"timeToWaitForElementsToAppear": 5,
+	"levelOfLogging": "INFO"
+}

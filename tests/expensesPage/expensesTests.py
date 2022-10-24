@@ -1,0 +1,51 @@
+from environment.log import logger
+from tests.expensesPage import expensesMethods
+
+### 
+class expensesTests:
+
+	def __init__(self, browser):
+		self.browser = browser
+		#if not (isinstance(browser, type(webdriver)) and browser is not None):
+		#	raise Exception("The browser instance is not valid !!!")
+		self.EM = expensesMethods.expensesMethods(self.browser)
+
+	def goToTheExpensesPage(self):
+		logger().addInfoToLog("####### Starting the test 'Go to the Expenses page'....")
+		# Go to the 'Expenses' page
+		self.EM.goToTheExpensesPage()
+
+	def addANewExpenseEntry(self):
+		logger().addInfoToLog("####### Starting the test 'Add one new Expense entry'....")
+		# Add a new entry ### addANewExpenseEntry(name, cost, whoMadeIt, wasItPlanned, comment)
+		self.EM.addANewExpenseEntry("Ciorba de burta", 22.23, "Bubu automation", True, "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.")
+
+	def addExpenseEntries(self):
+		logger().addInfoToLog("####### Starting the test 'Add several Expense entries'....")
+		# Add several new entries
+		self.EM.addSeveralNewExpenseEntries()
+
+	def validateTotalAmountSpent(self):
+		logger().addInfoToLog("####### Starting the test 'Validate the total spent amount'....")
+		# Add several new entries
+		self.EM.verifyTheTotalAmountSpent("22085") # "22140"
+
+	def deleteAllExpensesEntries(self):
+		logger().addInfoToLog("####### Starting the test 'Delete all Expense entries'....")
+		# Do not delete all the entries on the 'Expenses' page
+		self.EM.deleteAllExpenseEntries(False)
+		# Delete all the entries on the 'Expenses' page
+		self.EM.deleteAllExpenseEntries(True)
+
+	def deleteOnlyCertainExpenseEntries(self):
+		logger().addInfoToLog("####### Starting the test 'Delete a certain Expense entry only'....")
+		# Delete only certain entries on the 'Expenses' page
+		self.EM.deleteSeveralExpenseEntries(1, 6)
+
+	def runExpensesTests(self):
+		self.goToTheExpensesPage()
+		self.addANewExpenseEntry()
+		self.deleteAllExpensesEntries()
+		self.addExpenseEntries()
+		self.deleteOnlyCertainExpenseEntries()
+		self.validateTotalAmountSpent()
