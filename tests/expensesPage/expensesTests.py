@@ -6,8 +6,6 @@ class expensesTests:
 
 	def __init__(self, browser):
 		self.browser = browser
-		#if not (isinstance(browser, type(webdriver)) and browser is not None):
-		#	raise Exception("The browser instance is not valid !!!")
 		self.EM = expensesMethods.expensesMethods(self.browser)
 
 	def goToTheExpensesPage(self):
@@ -52,10 +50,12 @@ class expensesTests:
 		self.EM.updateAnExpenseEntry(87, "UPDATED Ciorba de burta", "23.23", "UPDATED Bubu automation", False, "UPDATED Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.")
 	
 	def verifyTableEntries(self):	
+		logger().addInfoToLog("####### Starting the test 'Verify the table and ensure a certain entry exists'....")
 		self.EM.verifyTableEntry(None, None, "UPDATED Ciorba de burta", "23.23", "UPDATED Bubu automation", False, "UPDATED Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.")
 		self.EM.verifyTableEntry(None, r"2022-[0-1][0-9]-[0-3][0-9] [0-2][0-9]:[0-5][0-9]:[0-5][0-9]", None, "23.23", None, None, None)
 		self.EM.verifyTableEntry(None, None, None, "23.23", None, None, None)
-		self.EM.verifyTableEntry(87, r"2022-10-[0-3][0-9] [0-2][0-9]:[0-5][0-9]:[0-5][0-9]", "UPDATED Ciorba de burta", "23.23", "UPDATED Bubu automation", False, "UPDATED Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.")
+		self.EM.verifyTableEntry(87, None, None, None, None, None, None)
+		self.EM.verifyTableEntry(87, r"2022-[0-1][0-9]-[0-3][0-9] [0-2][0-9]:[0-5][0-9]:[0-5][0-9]", "UPDATED Ciorba de burta", "23.23", "UPDATED Bubu automation", False, "UPDATED Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.")
 
 	def runExpensesTests(self):
 		self.goToTheExpensesPage()

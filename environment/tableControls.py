@@ -146,8 +146,9 @@ class tableControls():
 					### TO ADD CODE ####
 					### TO ADD CODE ####
 					rowsVerified = 0
+			# Ensure that the all expected entries on the same row have been found
+			assert foundEntryValues == sum(x is not None for x in expectedRowValues)
 			# Log the action
-			# Log action
 			logger().addInfoToLog(("A table row was found with the proper values: {expectedRowValues}").format(expectedRowValues = str(expectedRowValues)))
 		except NoSuchElementException:
 			# In case the element is not found, raise an exception with the proper information.
@@ -157,6 +158,7 @@ class tableControls():
 			raise NoSuchElementException(errorMessage)
 		except AssertionError:
 			# In case the element does not have the expected value, raise an exception with the proper information.
-			logger().addErrorToLog("AssertionError - Sorry, the element had the value '{actualValue}' while we were expecting it to have the value '{expectedValue}'.".format(actualValue = td.get_attribute("textContent"), expectedValue = expectedRowValues[tdsOfRow.index(td)]))
+			errorMessage = "AssertionError - Sorry, the row with the values: '{expectedRowValues}' was not found in the entire table.".format(expectedRowValues = expectedRowValues)
+			logger().addErrorToLog(errorMessage)
 			UI.closeTheBrowserInstance(driver)
-			raise AssertionError("AssertionError - Sorry, the element had the value '{actualValue}' while we were expecting it to have the value '{expectedValue}'.".format(actualValue = td.get_attribute("textContent"), expectedValue = expectedRowValues[tdsOfRow.index(td)]))
+			raise AssertionError(errorMessage)
