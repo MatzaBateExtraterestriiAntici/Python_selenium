@@ -13,6 +13,7 @@ from environment.generalControls import buttonControls
 from environment.selectControls import selectControls
 from environment.inputControls import inputControls
 from environment.scrollControls import scrollControls
+from environment.tableControls import tableControls
 from tests.navigation import navigationRepository
 from tests.expensesPage import expensesRepository
 
@@ -49,7 +50,7 @@ class expensesMethods:
 		inputControls.addValueToInput(self.browser, whoMadeIt, self.expensesRepository.addNewExpenseWhoInput["ID"])
 		if (wasItPlanned == True):
 			# Place a tick in the 'Was it planned?' checkbox
-			buttonControls.clickOnElement(self.browser, self.expensesRepository.addNewExpenseNameInput["ID"])
+			buttonControls.clickOnElement(self.browser, self.expensesRepository.addNewExpensePlannedCheckbox["ID"])
 		# Add a value in the 'Comment' text field
 		inputControls.addValueToInput(self.browser, comment, self.expensesRepository.addNewExpenseCommentTextarea["ID"])
 		# Click on the 'Add entry' button
@@ -57,16 +58,16 @@ class expensesMethods:
 		# Click on the 'Table refresh' button
 		buttonControls.clickOnElement(self.browser, self.expensesRepository.tableRefreshButton["CSS"], By.CSS_SELECTOR)
 
-	def addSeveralNewExpenseEntries(self):
+	def addSeveralNewExpenseEntries(self, howManyToAdd):
 		i = 1 # Create the iterator and set the value to 1
 		expenseCommentList = [] # Create the list object
 		listOfFood = ["Supă de găluște din griș", "Supă de pui", "Supă de roșii cu crutoane", "Ciorbă de burtă", "Ciorba de perișoare", "Ciorbă de pește", "Ciorbă de lobodă", "Ciorbă de fasole cu afumătură", "Ciorbă de cartofi", "Borș de găină moldovenesc", "Salată de varză", "Salată de roșii", "Salată de sfeclă cu hrean", "Salată de castraveți", "Salată orientală", "Snitzel de porc", "Friptură de pui", "Aripioare de pui", "Cartofi prajiți", "Pui cu avocado", "Paste Milanese", "Pizza Peperonni", "Pizza Hawaii", "Pizza Quatro Stagioni", "Lülə kabab", "Șaorma", "Pui tikka masala", "Babic", "Caltabos", "Cârnați de Pleșcoi", "Fasole bătută", "Sarmale în foi de varză", "Sarmale în foi de viță", "Jumări", "Salată de boeuf", "Ardei umpluți", "Ciulama", "Chiftele de pește", "Colțunași", "Frigărui", "Momițe", "Musaca", "Ostropel", "Papricaș", "Tocăniță de berbecuț", "Varză à la Cluj", "Mititei", "Papanași", "Plăcintă dobrogeană", "Plăcintă cu mere", "Pască", "Mucenici muntenești", "Gogoși", "Cremșnit", "Cozonac", "Amandină", "Savarină", "Vargabeleș"] 
-		while i <= 40:
+		while i <= howManyToAdd:
 			# Create the dateString object with the proper format needed
 			dateString = datetime.now().strftime("%B %d, %Y %H:%M:%S.%f")[:-3]
 			time.sleep(0.1)
 			# Add a new entry in the dictionary
-			expenseCommentList.append((random.choice(listOfFood), i**2, "Bubu Automation " + str(i), True, "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\nComment added at " + dateString))
+			expenseCommentList.append((random.choice(listOfFood), i**2, "Bubu Automation " + str(i), random.choice([True, False]), "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\nComment added at " + dateString))
 			# Itterator
 			i += 1
 		for tup in expenseCommentList:
@@ -115,3 +116,33 @@ class expensesMethods:
 			self.browser.refresh()
 			# Ensure that the navigation pages elements are still visible (because the table was not deleted)
 			customAssertions.verifyElementExistsAndIsVisible(self.browser, self.expensesRepository.tableNavigation["CSS"] + " a:first-child", By.CSS_SELECTOR)
+
+	def updateAnExpenseEntry(self, id, name, cost, whoMadeIt, wasItPlanned, comment):
+		# Ensure that the navigation pages elements are visible (at least one page available, at least one entry available)
+		customAssertions.verifyElementExistsAndIsVisible(self.browser, self.expensesRepository.tableNavigation["CSS"] + " a:first-child", By.CSS_SELECTOR)
+		# Add a value in the 'Update - ID' input box
+		inputControls.addValueToInput(self.browser, id, self.expensesRepository.updateCertainEntryIdInput["ID"])
+		# Add a value in the 'Update - Name' input box
+		inputControls.addValueToInput(self.browser, name, self.expensesRepository.updateCertainEntryNameInput["ID"])
+		# Add a value in the 'Update - Cost' input box
+		inputControls.addValueToInput(self.browser, cost, self.expensesRepository.updateCertainEntryAmountInput["ID"])
+		# Add a value in the 'Update - Who made the purchase?' input box
+		inputControls.addValueToInput(self.browser, whoMadeIt, self.expensesRepository.updateCertainEntryWhoInput["ID"])
+		if (wasItPlanned == True):
+			# Place a tick in the 'Update - Was it planned?' checkbox
+			buttonControls.clickOnElement(self.browser, self.expensesRepository.updateCertainEntryPlannedCheckbox["ID"])
+		# Add a value in the 'Update - Comment' text field
+		inputControls.addValueToInput(self.browser, comment, self.expensesRepository.updateCertainEntryCommentTextarea["ID"])
+		# Click on the 'Update entry' button
+		buttonControls.clickOnElement(self.browser, self.expensesRepository.updateCertainEntryUpdateEntryButton["ID"])
+		# Click on the 'Table refresh' button
+		buttonControls.clickOnElement(self.browser, self.expensesRepository.tableRefreshButton["CSS"], By.CSS_SELECTOR)
+
+	def verifyTableEntry(self, id, dateTime, name, cost, whoMadeIt, wasItPlanned, comment):
+		# Ensure that the navigation pages elements are visible (at least one page available, at least one entry available)
+		table = tableControls.expectTableToExist(self.browser, self.expensesRepository.table["ID"], By.ID)
+		# Ensure that the navigation pages elements are visible (at least one page available, at least one entry available)
+		customAssertions.verifyElementExistsAndIsVisible(self.browser, self.expensesRepository.tableNavigation["CSS"] + " a:first-child", By.CSS_SELECTOR)
+		tableControls.expectTableHeaderHasCertainValues(self.browser, table)
+		expectedRowValues = [id, dateTime, name, cost, whoMadeIt, wasItPlanned, comment]
+		tableControls.expectTableHasARowWithSpecificValues(self.browser, table, expectedRowValues)

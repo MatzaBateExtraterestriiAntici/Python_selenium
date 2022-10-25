@@ -7,18 +7,23 @@ from environment.parseJSON import readJSON
 class logger():
 
 	def __init__(self):
+		# Get the value of the 'levelOfLogging' from the config.json
 		self.levelOfLogging = readJSON().levelOfLogging
 		if (self.levelOfLogging == "INFO"):
 			self.levelOfLogging = logging.INFO
 		elif (self.levelOfLogging == "DEBUG"):
 			self.levelOfLogging = logging.DEBUG
+		# Create the Logs directory path (current working directory and \Logs)
 		path = os.getcwd() + "\\logs"
+		# Check if the Logs directory exists or not 
 		isExist = os.path.exists(path)
 		if not isExist:
 		   # Create a new directory because it does not exist
 		   os.makedirs(path)
-		self.logFile = datetime.now().strftime(path+"\\logfile_%H_%M_%S_%d_%m_%Y.log")
-		#print("The log file used for this test execution is :" + self.logFile)
+		# Create the name of the log file
+		self.logFile = datetime.now().strftime(path+"\\%d_%m_%Y_%H_%M_%S___logfile_.log")
+		# Set the configuration settings of the logging feature
+		# filemode="w" -> write to the same file if one is already existing
 		logging.basicConfig(filename=self.logFile, encoding='utf-8', level=self.levelOfLogging, format="%(message)s", filemode="w")
 
 	def addInfoToLog(self, message):

@@ -14,7 +14,7 @@ import re
 
 class customAssertions():
 
-	timeToWait = readJSON().timeToWaitForElementsToAppear
+	timeToWait = readJSON().shortTimeToWaitForElementsToAppear
 
 	def waitUntilTheElementIsPresentAndVisible(driver, locatorValue, method, returnContent, whatAttributeToReturn = None):
 		# Wait until the element is present
@@ -172,7 +172,7 @@ class customAssertions():
 
 	def waitForAnAlertDialogueToBeDisplayed(driver, expectedValue):
 		try:
-			alert = WebDriverWait(driver, 10).until(EC.alert_is_present())
+			alert = WebDriverWait(driver, readJSON().mediumTimeToWaitForElementsToAppear).until(EC.alert_is_present())
 			logger().addInfoToLog(("Wait until an alert is displayed. Alert present, details: '{text}'").format(text = str(alert.text)))
 			actualValue = alert.text
 			assert actualValue == expectedValue

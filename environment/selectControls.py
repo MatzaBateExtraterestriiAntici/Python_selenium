@@ -15,7 +15,7 @@ from environment.log import logger
 
 class selectControls():
 
-	timeToWait = readJSON().timeToWaitForElementsToAppear
+	timeToWait = readJSON().shortTimeToWaitForElementsToAppear
 
 	def performActionOnSelectObjectType(driver, locatorValue, method, optionValue = None, index = None):
 		# Wait until the element is present
