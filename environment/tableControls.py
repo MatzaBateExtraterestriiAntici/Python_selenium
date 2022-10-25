@@ -6,6 +6,11 @@ from selenium.common.exceptions import NoSuchElementException
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
+from environment.customAssertions import customAssertions
+from environment.generalControls import buttonControls
+
+from tests.expensesPage import expensesRepository
+
 from environment.scrollControls import scrollControls
 from environment.browser import UI
 
@@ -64,11 +69,20 @@ class tableControls():
 			UI.closeTheBrowserInstance(driver)
 			raise AssertionError("AssertionError - Sorry, the element had the value '{actualValue}' while we were expecting it to have the value '{expectedValue}'.".format(actualValue = thsOfTable[expectedColumnNames.index(ecn)].get_attribute("textContent"), expectedValue = ecn))
 
+	def clickOnACertainTableNavigationPage(driver, page):
+		cssOfPage = (expensesRepository.expensesRepository().tableNavigation["CSS"] + " a:nth-child({page})").format(page = str(page))
+		logger().addInfoToLog(("Switch to the table page number: {page}").format(page = str(page)))	
+		customAssertions.verifyElementExistsAndIsVisible(driver, cssOfPage, By.CSS_SELECTOR)
+		buttonControls.clickOnElement(driver, cssOfPage, By.CSS_SELECTOR)
+
 	def expectTableHasARowWithSpecificValues(driver, table, expectedRowValues):
 		try:
 			# Variable used in case an entry is found
+			currentPage = 1
+			rowsVerified = 0
 			foundEntryValues = 0
 			verifiedRowValues = []
+			tableControls.clickOnACertainTableNavigationPage(driver, currentPage)
 			# Get all child elements of TR tag name (table rows)
 			trsOfTable = table.find_elements(By.CSS_SELECTOR, "tbody tr")
 			# Remove the table header row
@@ -79,40 +93,60 @@ class tableControls():
 				tdsOfRow = tr.find_elements(By.CSS_SELECTOR, "td")
 				# Iterate trough all cells and break the execution if the certain value is found
 				for td in tdsOfRow:
+					# Get the 'textContent' value of the cell
 					foundValue = td.get_attribute("textContent")
+					# In case the expected row value is 'None' then this column can be skipped and the code below not executed
 					if (expectedRowValues[tdsOfRow.index(td)] != None):
+						# In case the cell is the 'boolean' one, transform the values from True/False to Yes/No
 						if (tdsOfRow.index(td) != 5):
+							# Assign the normal value that is expected if the column is not the 'boolean' one
 							valueToVerify = expectedRowValues[tdsOfRow.index(td)]  
 						else:
+							# If the column is the 'boolean' one, transform the value properly
 							if (expectedRowValues[tdsOfRow.index(td)] == True):
+								# True = Yes
 								valueToVerify = "Yes"
 							else:
+								# False = No
 								valueToVerify = "No"
+						# In case the cell is the 'dateTimeStamp' one, then allow for a regex match not only a strict equality
 						if (tdsOfRow.index(td) == 1):
-							print("aici")
 							assert re.match(valueToVerify, foundValue)
-							print("am trecut de assert")
+							# In case the match is positive, does not return the value None
 							if (re.match(valueToVerify, foundValue) is not None):
+								# Itterate the foundEntryValues variable with one
 								foundEntryValues += 1
-								logger().addInfoToLog(("Fouund the value to be equal: {value}").format(value = str(foundValue)))
+								# Log the action
+								logger().addInfoToLog(("Found the value to be equal: {value}").format(value = str(foundValue)))
+						# In case the cell is not the 'dateTimeStamp' one
 						else:
+							# In case that the values are equal
 							if (str(foundValue) == str(valueToVerify)):
-								#assert str(td.get_attribute("textContent")) == str(expectedRowValues[tdsOfRow.index(td)])
+								# Itterate the foundEntryValues variable with one
 								foundEntryValues += 1
-								logger().addInfoToLog(("Fouund the value to be equal: {value}").format(value = str(foundValue)))
+								# Log the action
+								logger().addInfoToLog(("Found the value to be equal: {value}").format(value = str(foundValue)))
+					# Append the current cell's found value to the list verifiedRowValues (used to log the full row values)
 					verifiedRowValues.append(str(foundValue))
+				# Log all the values of the row that was verified
 				logger().addInfoToLog(("Verified the row: {verifiedRowValues}").format(verifiedRowValues = str(verifiedRowValues)))	
+				logger().addInfoToLog(("For this row the 'foundEntryValues' is : '{foundEntryValues}' while the expected 'foundEntryValues' should be : '{expectedFoundEntryValues}'").format(foundEntryValues = str(foundEntryValues), expectedFoundEntryValues = str(sum(x is not None for x in expectedRowValues))))
+				# In case all expected entries are found, break the execution of the rest of the rows
 				if (foundEntryValues == sum(x is not None for x in expectedRowValues)):
 					break
+				# In case all the expected entries are not found, the execution continues with the next row, so the row variables must be emptied
 				verifiedRowValues = []
 				foundEntryValues = 0
-			# In case not all entries expected on the same row were properly found, go to the next page
-			# Log action
-			logger().addInfoToLog(("foundEntryValues is : {foundEntryValues}").format(foundEntryValues = str(foundEntryValues)))
-			logger().addInfoToLog(("expected foundEntryValues is : {foundEntryValues}").format(foundEntryValues = str(sum(x is not None for x in expectedRowValues))))
-			if (foundEntryValues != sum(x is not None for x in expectedRowValues)):
-				# Go to the second page
-				foundEntryValues += 1
+				rowsVerified += 1
+				# In case not all entries expected on the same row were properly found, go to the next page
+				if (rowsVerified == 10):
+					# Go to the next page
+					currentPage += 1
+					tableControls.clickOnACertainTableNavigationPage(driver, currentPage)
+					### TO ADD CODE ####
+					### TO ADD CODE ####
+					rowsVerified = 0
+			# Log the action
 			# Log action
 			logger().addInfoToLog(("A table row was found with the proper values: {expectedRowValues}").format(expectedRowValues = str(expectedRowValues)))
 		except NoSuchElementException:

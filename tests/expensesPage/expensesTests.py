@@ -28,7 +28,7 @@ class expensesTests:
 	def addAFewExpenseEntries(self):
 		logger().addInfoToLog("####### Starting the test 'Add several Expense entries'....")
 		# Add several new entries
-		self.EM.addSeveralNewExpenseEntries(5)
+		self.EM.addSeveralNewExpenseEntries(15)
 
 	def validateTotalAmountSpent(self, expectedValue):
 		logger().addInfoToLog("####### Starting the test 'Validate the total spent amount'....")
@@ -49,15 +49,22 @@ class expensesTests:
 
 	def updateAnExpenseEntry(self):
 		logger().addInfoToLog("####### Starting the test 'Update an Expense entry'....")
-		# Add a new entry ### addANewExpenseEntry(name, cost, whoMadeIt, wasItPlanned, comment)
-		self.EM.updateAnExpenseEntry(5, "UPDATED Ciorba de burta", "23.23", "UPDATED Bubu automation", False, "UPDATED Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.")
+		self.EM.updateAnExpenseEntry(87, "UPDATED Ciorba de burta", "23.23", "UPDATED Bubu automation", False, "UPDATED Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.")
+	
+	def verifyTableEntries(self):	
 		self.EM.verifyTableEntry(None, None, "UPDATED Ciorba de burta", "23.23", "UPDATED Bubu automation", False, "UPDATED Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.")
-		self.EM.verifyTableEntry(5, r"2022-10-25 [0-2][0-9]:[0-5][0-9]:[0-5][0-9]", "UPDATED Ciorba de burta", "23.23", "UPDATED Bubu automation", False, "UPDATED Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.")
+		self.EM.verifyTableEntry(None, r"2022-[0-1][0-9]-[0-3][0-9] [0-2][0-9]:[0-5][0-9]:[0-5][0-9]", None, "23.23", None, None, None)
+		self.EM.verifyTableEntry(None, None, None, "23.23", None, None, None)
+		self.EM.verifyTableEntry(87, r"2022-10-[0-3][0-9] [0-2][0-9]:[0-5][0-9]:[0-5][0-9]", "UPDATED Ciorba de burta", "23.23", "UPDATED Bubu automation", False, "UPDATED Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.")
 
 	def runExpensesTests(self):
 		self.goToTheExpensesPage()
 		self.addANewExpenseEntry()
 		self.deleteAllExpensesEntries()
-		self.addExpenseEntries() # This will create a total amount of "22140"
+		self.addExpenseEntries() # This will add 40 entruies and create a total amount of "22140"
 		self.deleteOnlyCertainExpenseEntries()  # This will change the total amount to "22085"
 		self.validateTotalAmountSpent("22085") # expectedValue = "22140" (if the deleteOnlyCertainExpenseEntries() method is not run)
+		self.addExpenseEntries() # This will add 40 more entruies 
+		self.addAFewExpenseEntries() # This will add 15 more entries
+		self.updateAnExpenseEntry() # This will update the entry 87
+		self.verifyTableEntries() # This will verify that the entry 87 has the proper values
