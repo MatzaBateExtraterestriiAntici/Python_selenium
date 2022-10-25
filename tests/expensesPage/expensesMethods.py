@@ -49,7 +49,7 @@ class expensesMethods:
 		inputControls.addValueToInput(self.browser, whoMadeIt, self.expensesRepository.addNewExpenseWhoInput["ID"])
 		if (wasItPlanned == True):
 			# Place a tick in the 'Was it planned?' checkbox
-			buttonControls.clickOnElement(self.browser, self.expensesRepository.addNewExpenseNameInput["ID"])
+			buttonControls.clickOnElement(self.browser, self.expensesRepository.addNewExpensePlannedCheckbox["ID"])
 		# Add a value in the 'Comment' text field
 		inputControls.addValueToInput(self.browser, comment, self.expensesRepository.addNewExpenseCommentTextarea["ID"])
 		# Click on the 'Add entry' button
@@ -66,7 +66,7 @@ class expensesMethods:
 			dateString = datetime.now().strftime("%B %d, %Y %H:%M:%S.%f")[:-3]
 			time.sleep(0.1)
 			# Add a new entry in the dictionary
-			expenseCommentList.append((random.choice(listOfFood), i**2, "Bubu Automation " + str(i), True, "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\nComment added at " + dateString))
+			expenseCommentList.append((random.choice(listOfFood), i**2, "Bubu Automation " + str(i), random.choice([True, False]), "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\nComment added at " + dateString))
 			# Itterator
 			i += 1
 		for tup in expenseCommentList:
@@ -115,3 +115,26 @@ class expensesMethods:
 			self.browser.refresh()
 			# Ensure that the navigation pages elements are still visible (because the table was not deleted)
 			customAssertions.verifyElementExistsAndIsVisible(self.browser, self.expensesRepository.tableNavigation["CSS"] + " a:first-child", By.CSS_SELECTOR)
+
+	def updateAnExpenseEntry(self, id, name, cost, whoMadeIt, wasItPlanned, comment):
+		# Refresh the browser to ensure that the grid is updated properly
+		self.browser.refresh()
+		# Ensure that the navigation pages elements are still visible (because the table was not deleted)
+		customAssertions.verifyElementExistsAndIsVisible(self.browser, self.expensesRepository.tableNavigation["CSS"] + " a:first-child", By.CSS_SELECTOR)
+		# Add a value in the 'Update - ID' input box
+		inputControls.addValueToInput(self.browser, id, self.expensesRepository.updateCertainEntryIdInput["ID"])
+		# Add a value in the 'Update - Name' input box
+		inputControls.addValueToInput(self.browser, name, self.expensesRepository.updateCertainEntryNameInput["ID"])
+		# Add a value in the 'Update - Cost' input box
+		inputControls.addValueToInput(self.browser, cost, self.expensesRepository.updateCertainEntryAmountInput["ID"])
+		# Add a value in the 'Update - Who made the purchase?' input box
+		inputControls.addValueToInput(self.browser, whoMadeIt, self.expensesRepository.updateCertainEntryWhoInput["ID"])
+		if (wasItPlanned == True):
+			# Place a tick in the 'Update - Was it planned?' checkbox
+			buttonControls.clickOnElement(self.browser, self.expensesRepository.updateCertainEntryPlannedCheckbox["ID"])
+		# Add a value in the 'Update - Comment' text field
+		inputControls.addValueToInput(self.browser, comment, self.expensesRepository.updateCertainEntryCommentTextarea["ID"])
+		# Click on the 'Update entry' button
+		buttonControls.clickOnElement(self.browser, self.expensesRepository.updateCertainEntryUpdateEntryButton["ID"])
+		# Click on the 'Table refresh' button
+		buttonControls.clickOnElement(self.browser, self.expensesRepository.tableRefreshButton["CSS"], By.CSS_SELECTOR)

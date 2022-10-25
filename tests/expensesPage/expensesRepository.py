@@ -177,3 +177,79 @@ class expensesRepository():
 		"value": None
 		}
 
+	updateCertainEntryIdInput = {
+		"number": 17,
+		"description": "Update a certain Expense entry ID input", 
+		"ID": "inputBoxForUpdatingExpensesId",
+		"class": "inputBoxForUpdatingExpenses",
+		"CSS": "#inputBoxForUpdatingExpensesId.inputBoxForUpdatingExpenses",
+		"XPATH": "//input[@id='inputBoxForUpdatingExpensesId' and @class='inputBoxForUpdatingExpenses' and @name='idToEdit']",
+		"controlType": "input",
+		"value": None
+		}
+
+	updateCertainEntryNameInput = {
+		"number": 18,
+		"description": "Update a certain Expense entry Name input", 
+		"ID": "inputBoxForUpdatingExpensesName",
+		"class": "inputBoxForUpdatingExpenses",
+		"CSS": "#inputBoxForUpdatingExpensesName.inputBoxForUpdatingExpenses",
+		"XPATH": "//input[@id='inputBoxForUpdatingExpensesName' and @class='inputBoxForUpdatingExpenses' and @name='itemName']",
+		"controlType": "input",
+		"value": None
+		}
+
+	updateCertainEntryAmountInput = {
+		"number": 19,
+		"description": "Update a certain Expense entry Amount input", 
+		"ID": "inputBoxForUpdatingExpensesAmount",
+		"class": "inputBoxForUpdatingExpenses",
+		"CSS": "#inputBoxForUpdatingExpensesAmount.inputBoxForUpdatingExpenses",
+		"XPATH": "//input[@id='inputBoxForUpdatingExpensesAmount' and @class='inputBoxForUpdatingExpenses' and @name='amount']",
+		"controlType": "input",
+		"value": None
+		}
+
+	updateCertainEntryWhoInput = {
+		"number": 20,
+		"description": "Update a certain Expense entry Who made the purchase input", 
+		"ID": "inputBoxForUpdatingExpensesWho",
+		"class": "inputBoxForUpdatingExpenses",
+		"CSS": "#inputBoxForUpdatingExpensesWho.inputBoxForUpdatingExpenses",
+		"XPATH": "//input[@id='inputBoxForUpdatingExpensesWho' and @class='inputBoxForUpdatingExpenses' and @name='whoMadeIt']",
+		"controlType": "input",
+		"value": None
+		}
+
+	updateCertainEntryPlannedCheckbox = {
+		"number": 21,
+		"description": "Update a certain Expense entry Wast it planned? checkbox", 
+		"ID": "checkBoxForUpdatingExpenses",
+		"class": "inputBoxForUpdatingExpenses",
+		"CSS": "#checkBoxForUpdatingExpenses.inputBoxForUpdatingExpenses",
+		"XPATH": "//input[@id='checkBoxForUpdatingExpenses' and @class='inputBoxForUpdatingExpenses' and @name='wasItPlanned']",
+		"controlType": "input",
+		"value": None
+		}
+
+	updateCertainEntryCommentTextarea = {
+		"number": 22,
+		"description": "Update a certain Expense entry Comment textarea", 
+		"ID": "textAreaForUpdatingComments",
+		"class": "inputBoxForUpdatingExpenses",
+		"CSS": "#textAreaForUpdatingComments.inputBoxForUpdatingExpenses",
+		"XPATH": "//input[@id='textAreaForUpdatingComments' and @class='inputBoxForUpdatingExpenses']",
+		"controlType": "textarea",
+		"value": None
+		}
+
+	updateCertainEntryUpdateEntryButton = {
+		"number": 23,
+		"description": "Update a certain Expense entry Update button", 
+		"ID": "updateEntryForExpensesDBButton",
+		"class": None,
+		"CSS": "#updateEntryForExpensesDBButton",
+		"XPATH": "//input[@id='updateEntryForExpensesDBButton' and @name='submit']",
+		"controlType": "input",
+		"value": None
+		}

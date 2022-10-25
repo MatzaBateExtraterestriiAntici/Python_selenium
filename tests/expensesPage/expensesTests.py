@@ -25,10 +25,10 @@ class expensesTests:
 		# Add several new entries
 		self.EM.addSeveralNewExpenseEntries()
 
-	def validateTotalAmountSpent(self):
+	def validateTotalAmountSpent(self, expectedValue):
 		logger().addInfoToLog("####### Starting the test 'Validate the total spent amount'....")
 		# Add several new entries
-		self.EM.verifyTheTotalAmountSpent("22085") # "22140"
+		self.EM.verifyTheTotalAmountSpent(expectedValue)
 
 	def deleteAllExpensesEntries(self):
 		logger().addInfoToLog("####### Starting the test 'Delete all Expense entries'....")
@@ -38,14 +38,19 @@ class expensesTests:
 		self.EM.deleteAllExpenseEntries(True)
 
 	def deleteOnlyCertainExpenseEntries(self):
-		logger().addInfoToLog("####### Starting the test 'Delete a certain Expense entry only'....")
+		logger().addInfoToLog("####### Starting the test 'Delete certain Expense entries only'....")
 		# Delete only certain entries on the 'Expenses' page
 		self.EM.deleteSeveralExpenseEntries(1, 6)
+
+	def updateAnExpenseEntry(self):
+		logger().addInfoToLog("####### Starting the test 'Update an Expense entry'....")
+		# Add a new entry ### addANewExpenseEntry(name, cost, whoMadeIt, wasItPlanned, comment)
+		self.EM.updateAnExpenseEntry(1, "UPDATED Ciorba de burta", "23.23", "UPDATED Bubu automation", False, "UPDATED Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.")
 
 	def runExpensesTests(self):
 		self.goToTheExpensesPage()
 		self.addANewExpenseEntry()
 		self.deleteAllExpensesEntries()
-		self.addExpenseEntries()
-		self.deleteOnlyCertainExpenseEntries()
-		self.validateTotalAmountSpent()
+		self.addExpenseEntries() # This will create a total amount of "22140"
+		self.deleteOnlyCertainExpenseEntries()  # This will change the total amount to "22085"
+		self.validateTotalAmountSpent("22085") # expectedValue = "22140" (if the deleteOnlyCertainExpenseEntries() method is not run)
