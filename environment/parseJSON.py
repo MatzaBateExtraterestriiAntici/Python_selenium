@@ -10,7 +10,9 @@ class readJSON():
 	browserToUse = data['browserToUse']
 	pathToDrivers = data['locationOfWebDrivers']
 	navigateTo = data['homeAddressToNavigateTo']
-	timeToWaitForElementsToAppear = data['timeToWaitForElementsToAppear']
+	shortTimeToWaitForElementsToAppear = data['shortTimeToWaitForElementsToAppear']
+	mediumTimeToWaitForElementsToAppear = data['mediumTimeToWaitForElementsToAppear']
+	longTimeToWaitForElementsToAppear = data['longTimeToWaitForElementsToAppear']
 	levelOfLogging = data['levelOfLogging']
 	# Close the JSON file
 	file.close()

@@ -29,7 +29,7 @@ class navigationMethods:
 		#if not (isinstance(browser, type(webdriver)) and browser is not None):
 		#	raise Exception("The browser instance is not valid !!!")
 		self.navigationRepository = navigationRepository.navigationRepository()
-		self.timeToWait = readJSON().timeToWaitForElementsToAppear
+		self.timeToWait = readJSON().mediumTimeToWaitForElementsToAppear
 
 	def goToAllThePages(self):
 		def waitForNavigationMenuAndHeaderImage(wait):

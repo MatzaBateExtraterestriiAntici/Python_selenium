@@ -23,7 +23,12 @@ class expensesTests:
 	def addExpenseEntries(self):
 		logger().addInfoToLog("####### Starting the test 'Add several Expense entries'....")
 		# Add several new entries
-		self.EM.addSeveralNewExpenseEntries()
+		self.EM.addSeveralNewExpenseEntries(40)
+
+	def addAFewExpenseEntries(self):
+		logger().addInfoToLog("####### Starting the test 'Add several Expense entries'....")
+		# Add several new entries
+		self.EM.addSeveralNewExpenseEntries(5)
 
 	def validateTotalAmountSpent(self, expectedValue):
 		logger().addInfoToLog("####### Starting the test 'Validate the total spent amount'....")
@@ -45,7 +50,9 @@ class expensesTests:
 	def updateAnExpenseEntry(self):
 		logger().addInfoToLog("####### Starting the test 'Update an Expense entry'....")
 		# Add a new entry ### addANewExpenseEntry(name, cost, whoMadeIt, wasItPlanned, comment)
-		self.EM.updateAnExpenseEntry(1, "UPDATED Ciorba de burta", "23.23", "UPDATED Bubu automation", False, "UPDATED Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.")
+		self.EM.updateAnExpenseEntry(5, "UPDATED Ciorba de burta", "23.23", "UPDATED Bubu automation", False, "UPDATED Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.")
+		self.EM.verifyTableEntry(None, None, "UPDATED Ciorba de burta", "23.23", "UPDATED Bubu automation", False, "UPDATED Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.")
+		self.EM.verifyTableEntry(5, r"2022-10-25 [0-2][0-9]:[0-5][0-9]:[0-5][0-9]", "UPDATED Ciorba de burta", "23.23", "UPDATED Bubu automation", False, "UPDATED Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.")
 
 	def runExpensesTests(self):
 		self.goToTheExpensesPage()

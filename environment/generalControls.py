@@ -14,7 +14,7 @@ from environment.log import logger
 
 class buttonControls():
 
-	timeToWait = readJSON().timeToWaitForElementsToAppear
+	timeToWait = readJSON().shortTimeToWaitForElementsToAppear
 
 	def clickOnElement(driver, locatorValue, method = By.ID):
 		try:

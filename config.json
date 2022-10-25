@@ -2,6 +2,8 @@
 	"browserToUse": "Chrome",
 	"locationOfWebDrivers": ".\\drivers\\",
 	"homeAddressToNavigateTo": "http://daguno.rf.gd/index.html",
-	"timeToWaitForElementsToAppear": 5,
+	"shortTimeToWaitForElementsToAppear": 5,
+	"mediumTimeToWaitForElementsToAppear": 15,
+	"longTimeToWaitForElementsToAppear": 30,
 	"levelOfLogging": "INFO"
 }
