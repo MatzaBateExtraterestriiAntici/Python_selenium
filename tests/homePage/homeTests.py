@@ -10,9 +10,9 @@ class homeTests:
 		#	raise Exception("The browser instance is not valid !!!")
 		self.HM = homeMethods.homeMethods(self.browser)
 
-	def validateHomePageText(self):
-		logger().addInfoToLog("####### Starting the test 'Validate the text on the Home page'....")
+	def validateHomePageContent(self):
+		logger().addInfoToLog("####### Starting the test 'Validate the Home page contents'....")
 		# Step to go to the Home page
 		self.HM.goToTheHomePage()
 		# Verify that the content of the Home page is correct
-		self.HM.verifyTheTextOfThePage()
+		self.HM.verifyTheContentOfThePage()

@@ -33,3 +33,14 @@ class homeRepository():
 		"controlType": "div",
 		"value": "\n                Test site\n                This is a website created for testing purposes.\n                I will use this website to show how UI automation can complement manual testing.\n                \n                other text here ....\n                \n                \n                This test is created for test purposes only!!!\n            "
 		}
+
+	goToGoogleButton = {
+		"number": 4,
+		"description": "Go to google button", 
+		"ID": "homePageGoToGoogleButton",
+		"class": None,
+		"CSS": "#homePageGoToGoogleButton",
+		"XPATH": "//div[@id='homePageGoToGoogleButton']",
+		"controlType": "input",
+		"value": "Simply go to google"
+		}

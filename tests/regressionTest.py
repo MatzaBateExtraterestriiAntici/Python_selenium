@@ -14,7 +14,7 @@ NT.navigationTests(_ui).navigateToAllPages()
 CT.calculationsTests(_ui).runConversionTests()
 CT.calculationsTests(_ui).runSelectListTests()
 MT.modalsTests(_ui).runAllModalTests()
-HT.homeTests(_ui).validateHomePageText()
+HT.homeTests(_ui).validateHomePageContent()
 CMT.commentsTests(_ui).runCommentsTests()
 ET.expensesTests(_ui).runExpensesTests()
 

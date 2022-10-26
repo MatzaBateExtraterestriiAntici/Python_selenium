@@ -24,17 +24,17 @@ import types
 class homeMethods:
 	def __init__(self, browser):
 		self.browser = browser
-		#if not (isinstance(browser, type(webdriver)) and browser is not None):
-		#	raise Exception("The browser instance is not valid !!!")
 		self.homeRepository = homeRepository.homeRepository()
 		self.navigationRepository = navigationRepository.navigationRepository()
 
 	def goToTheHomePage(self):
-		# 
+		# Click on the 'Home' button on the navigation menu
 		buttonControls.clickOnElement(self.browser, self.navigationRepository.homeButton["ID"]) # to move to the navigations areas
 
-	def verifyTheTextOfThePage(self):
-		# Click on the subtitle of the page
-		buttonControls.clickOnElement(self.browser, ".theOneWithSpacingAbove", By.CSS_SELECTOR)
+	def verifyTheContentOfThePage(self):
+		# Verify that the subtitle of the page exists and is visible
+		customAssertions.verifyElementExistsAndIsVisible(self.browser, ".theOneWithSpacingAbove", By.CSS_SELECTOR)
 		# Validate that the subtitle of the page has the expected value
 		customAssertions.verifyTextContentIsExactly(self.browser, self.homeRepository.subTitlePageContainer["value"], ".theOneWithSpacingAbove", By.CSS_SELECTOR)
+		# Ensure that the 'Go to Google' button exists and is visible
+		customAssertions.verifyElementExistsAndIsVisible(self.browser, self.homeRepository.goToGoogleButton["ID"])
