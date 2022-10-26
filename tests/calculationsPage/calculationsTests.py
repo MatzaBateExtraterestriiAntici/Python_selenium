@@ -10,6 +10,13 @@ class calculationsTests:
 		#	raise Exception("The browser instance is not valid !!!")
 		self.CM = calculationsMethods.calculationsMethods(self.browser)
 
+	def validateCalculationsPageContent(self):
+		logger().addInfoToLog("####### Starting the test 'Validate the Calculations page contents'....")
+		# Step to go to the Home page
+		self.CM.goToTheCalculationsPage()
+		# Verify that the content of the Home page is correct
+		self.CM.verifyTheContentOfThePage()
+
 	def runConversionTests(self):
 		logger().addInfoToLog("####### Starting the test 'Run conversion tests'....") 
 		# Step to go to the Calculations page

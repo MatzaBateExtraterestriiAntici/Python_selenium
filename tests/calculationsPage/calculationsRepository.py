@@ -133,7 +133,7 @@ class calculationsRepository():
 		"value": None
 		}
 
-	litresToGallonsCelsius = {
+	litresToGallonsResult = {
 		"number": 13,
 		"description": "Result - Liters to Gallons", 
 		"ID": "litresToGallonsResult",
@@ -264,3 +264,48 @@ class calculationsRepository():
 		"controlType": "input",
 		"value": "Convert to Inches"
 		}
+
+	clearAllOnThePageButton = {
+		"number": 25,
+		"description": "Button - Clear all elements on the page", 
+		"ID": "buttonClearAllFieldsOnCalculationsPage",
+		"class": None,
+		"CSS": "#buttonClearAllFieldsOnCalculationsPage",
+		"XPATH": "//input[@id = 'buttonClearAllFieldsOnCalculationsPage']",
+		"controlType": "input",
+		"value": "Clear all fields on the page"
+		}
+
+	listOfCitiesSelect = {
+		"number": 26,
+		"description": "Select - List of cities control", 
+		"ID": "listOfCitiesSelectControl",
+		"class": None,
+		"CSS": "#listOfCitiesSelectControl",
+		"XPATH": "//input[@id = 'listOfCitiesSelectControl' and contains(@name, 'listOfCities')]", 
+		"controlType": "select",
+		"value": None
+		}
+
+	listOfCitiesSummertimeCheckbox = {
+		"number": 27,
+		"description": "Checkbox - List of cities 'Is it summertime?'", 
+		"ID": "checkBoxDaylightSavings",
+		"class": None,
+		"CSS": "#checkBoxDaylightSavings",
+		"XPATH": "//input[@id = 'checkBoxDaylightSavings' and @name = 'chkDaylightSaving']", 
+		"controlType": "input",
+		"value": None
+		}
+
+	listOfCitiesResultTextContainer = {
+		"number": 27,
+		"description": "Text Container - List of cities result", 
+		"ID": "timeInDifferentCities",
+		"class": None,
+		"CSS": "#timeInDifferentCities",
+		"XPATH": "//input[@id = 'timeInDifferentCities'", 
+		"controlType": "div",
+		"value": None
+		}
+		

@@ -26,8 +26,6 @@ class navigationMethods:
 	
 	def __init__(self, browser):
 		self.browser = browser
-		#if not (isinstance(browser, type(webdriver)) and browser is not None):
-		#	raise Exception("The browser instance is not valid !!!")
 		self.navigationRepository = navigationRepository.navigationRepository()
 		self.timeToWait = readJSON().mediumTimeToWaitForElementsToAppear
 

@@ -25,89 +25,141 @@ class calculationsMethods:
 
 	def __init__(self, browser):
 		self.browser = browser
-		#if not (isinstance(browser, type(webdriver)) and browser is not None):
-		#	raise Exception("The browser instance is not valid !!!")
 		self.calculationsRepository = calculationsRepository.calculationsRepository()
 		self.navigationRepository = navigationRepository.navigationRepository()
+		self.elementInputsToVerifyById = [
+				self.calculationsRepository.celsiusInput["ID"],
+				self.calculationsRepository.farenheitInput["ID"],
+				self.calculationsRepository.kilogramsToPoundsInput["ID"],
+				self.calculationsRepository.kilogramsToStonesInput["ID"],
+				self.calculationsRepository.litresToGallonsInput["ID"],
+				self.calculationsRepository.litresToPintsInput["ID"],
+				self.calculationsRepository.metersToFeetInput["ID"],
+				self.calculationsRepository.metersToInchesInput["ID"],
+				self.calculationsRepository.listOfCitiesSelect["ID"],
+				self.calculationsRepository.clearAllOnThePageButton["ID"]
+			]
+		self.elementButtonsToVerifyByCSS = [
+				self.calculationsRepository.convertToFarenheitButton["CSS"],
+				self.calculationsRepository.convertToCelsiusButton["CSS"],
+				self.calculationsRepository.convertToPoundsButton["CSS"],
+				self.calculationsRepository.convertToStonesButton["CSS"],
+				self.calculationsRepository.convertToGallonsButton["CSS"],
+				self.calculationsRepository.convertToPintsButton["CSS"],
+				self.calculationsRepository.convertToFeetButton["CSS"],
+				self.calculationsRepository.convertToInchesButton["CSS"]
+			]
+		self.elementResultsToVerifyById = [
+				self.calculationsRepository.celsiusResult["ID"],
+				self.calculationsRepository.farenheitResult["ID"],
+				self.calculationsRepository.kilogramsToPoundsResult["ID"],
+				self.calculationsRepository.kilogramsToStonesResult["ID"],
+				self.calculationsRepository.litresToGallonsResult["ID"],
+				self.calculationsRepository.litresToPintsResult["ID"],
+				self.calculationsRepository.metersToFeetResult["ID"],
+				self.calculationsRepository.metersToInchesResult["ID"],
+				self.calculationsRepository.listOfCitiesSelect["ID"],
+				self.calculationsRepository.clearAllOnThePageButton["ID"]
+			]
 
 	def goToTheCalculationsPage(self):
 		# 
 		buttonControls.clickOnElement(self.browser, self.navigationRepository.calculationsButton["ID"], By.ID) # to move to the navigations areas
 
+	def verifyTheContentOfThePage(self):
+		# List of elements to verify css value
+		elementsCSS = [ "h2", "p:nth-child(2)", "img", "p:nth-child(4)", "ol"]
+		for css in elementsCSS:
+			# Verify that the subtitle of the page exists and is visible
+			customAssertions.verifyElementExistsAndIsVisible(self.browser, ".theOneWithSpacingAbove " + css, By.CSS_SELECTOR)
+		# Validate that the subtitle of the page has the expected value
+		customAssertions.verifyTextContentIsExactly(self.browser, "Calculations", ".theOneWithSpacingAbove h2", By.CSS_SELECTOR)
+
+		for ele in self.elementInputsToVerifyById:
+			# Verify that the element exists and is visible
+			customAssertions.verifyElementExistsAndIsVisible(self.browser, ele, By.ID)
+
+		for ele in self.elementButtonsToVerifyByCSS:
+			# Verify that the element exists and is visible
+			customAssertions.verifyElementExistsAndIsVisible(self.browser, ele, By.CSS_SELECTOR)
+
 	def testTheConversionsInputBoxes(self):
-		scrollControls.scrollElementToMiddleOfTheScreen(self.browser, self.browser.find_element(By.ID, "celsiusInputBox"))
+		# Create local lists of elements
+		elementInputsForConversion = list(self.elementInputsToVerifyById)
+		elementResultsForConversion = list(self.elementResultsToVerifyById)
 
-		buttonControls.clickOnElement(self.browser, "buttonsForConvertingOnTheCalculationsPage", By.CLASS_NAME)
-		customAssertions.verifyTextContentIsExactly(self.browser, "32", self.calculationsRepository.celsiusResult["ID"], By.ID)
+		# Create the list of expected values for each type of available conversion
+		valuesToAddVerify = [
+			("123", "253.4"),
+			("123", "50.55555555555556"),
+			("123", "271.21500000000003"),
+			("123", "19.37007874015748"),
+			("123", "32.49669749009247"),
+			("123", "259.899"),
+			("123", "403.56300000000005"),
+			("123", "4842.509999999999")
+		]
 
-		inputControls.addValueToInput(self.browser, "123", self.calculationsRepository.celsiusInput["ID"])
-		buttonControls.clickOnElement(self.browser, self.calculationsRepository.convertToFarenheitButton["CSS"], By.CSS_SELECTOR)
-		customAssertions.verifyTextContentIsExactly(self.browser, "253.4", self.calculationsRepository.celsiusResult["ID"], By.ID)
+		# Remove the last two elements
+		elementInputsForConversion.pop(-1)
+		elementInputsForConversion.pop(-1)
+		elementResultsForConversion.pop(-1)
+		elementResultsForConversion.pop(-1)
 
-		inputControls.addValueToInput(self.browser, "123", self.calculationsRepository.farenheitInput["ID"])
-		buttonControls.clickOnElement(self.browser, self.calculationsRepository.convertToCelsiusButton["XPATH"], By.XPATH)
-		customAssertions.verifyTextContentIsExactly(self.browser, "50.55555555555556", self.calculationsRepository.farenheitResult["ID"], By.ID)
+		# For each elementInput in the list of inputs perform the conversion actions and validate the result value
+		for eleInput in elementInputsForConversion:
+			inputControls.addValueToInput(self.browser, valuesToAddVerify[elementInputsForConversion.index(eleInput)][0], eleInput)
+			buttonControls.clickOnElement(self.browser, self.elementButtonsToVerifyByCSS[elementInputsForConversion.index(eleInput)], By.CSS_SELECTOR)
+			customAssertions.verifyTextContentIsExactly(self.browser, valuesToAddVerify[elementInputsForConversion.index(eleInput)][1], elementResultsForConversion[elementInputsForConversion.index(eleInput)])
 
-		inputControls.addValueToInput(self.browser, "123", self.calculationsRepository.kilogramsToPoundsInput["ID"])
-		buttonControls.clickOnElement(self.browser, self.calculationsRepository.convertToPoundsButton["XPATH"], By.XPATH)
-		customAssertions.verifyTextContentIsExactly(self.browser, "271.21500000000003", self.calculationsRepository.kilogramsToPoundsResult["ID"], By.ID)
+		# Create the list of expected values for degree conversions	
+		valuesToAddVerify = [
+			("37", "98.6"),
+			("38", "100.4"),
+			("39", "102.2"),
+			("40", "104"),
+			("41", "105.8")
+			]
 
-		inputControls.addValueToInput(self.browser, "123", self.calculationsRepository.kilogramsToStonesInput["ID"])
-		buttonControls.clickOnElement(self.browser, self.calculationsRepository.convertToStonesButton["XPATH"], By.XPATH)
-		customAssertions.verifyTextContentIsExactly(self.browser, "19.37007874015748", self.calculationsRepository.kilogramsToStonesResult["ID"], By.ID)
-
-		inputControls.addValueToInput(self.browser, "123", self.calculationsRepository.litresToGallonsInput["ID"])
-		buttonControls.clickOnElement(self.browser, self.calculationsRepository.convertToGallonsButton["XPATH"], By.XPATH)
-		customAssertions.verifyTextContentIsExactly(self.browser, "32.49669749009247", self.calculationsRepository.litresToGallonsCelsius["ID"], By.ID)
-
-		inputControls.addValueToInput(self.browser, "7843.4", self.calculationsRepository.litresToGallonsInput["ID"])
-		buttonControls.clickOnElement(self.browser, self.calculationsRepository.convertToGallonsButton["CSS"], By.CSS_SELECTOR)
-		customAssertions.verifyTextContentIsExactly(self.browser, "2072.2324966974898", self.calculationsRepository.litresToGallonsCelsius["ID"], By.ID)
-
-		inputControls.addValueToInput(self.browser, "999", self.calculationsRepository.litresToGallonsInput["ID"])
-		buttonControls.clickOnElement(self.browser, self.calculationsRepository.convertToGallonsButton["CSS"], By.CSS_SELECTOR)
-		customAssertions.verifyTextContentIsExactly(self.browser, "263.9365918097754", self.calculationsRepository.litresToGallonsCelsius["ID"], By.ID)
-
-		inputControls.addValueToInput(self.browser, "123", self.calculationsRepository.litresToPintsInput["ID"])
-		buttonControls.clickOnElement(self.browser, self.calculationsRepository.convertToPintsButton["XPATH"], By.XPATH)
-		customAssertions.verifyTextContentIsExactly(self.browser, "259.899", self.calculationsRepository.litresToPintsResult["ID"], By.ID)
-
-		inputControls.addValueToInput(self.browser, "123", self.calculationsRepository.metersToFeetInput["ID"])
-		buttonControls.clickOnElement(self.browser, self.calculationsRepository.convertToFeetButton["XPATH"], By.XPATH)
-		customAssertions.verifyTextContentIsExactly(self.browser, "403.56300000000005", self.calculationsRepository.metersToFeetResult["ID"], By.ID)
-
-		inputControls.addValueToInput(self.browser, "123", self.calculationsRepository.metersToInchesInput["ID"])
-		buttonControls.clickOnElement(self.browser, self.calculationsRepository.convertToInchesButton["XPATH"], By.XPATH)
-		customAssertions.verifyTextContentIsExactly(self.browser, "4842.509999999999", self.calculationsRepository.metersToInchesResult["ID"], By.ID)
-
-		inputControls.addValueToInput(self.browser, "37", self.calculationsRepository.celsiusInput["ID"])
-		buttonControls.clickOnElement(self.browser, self.calculationsRepository.convertToInchesButton["class"], By.CLASS_NAME)
-		customAssertions.verifyTextContentIsExactly(self.browser, "98.6", self.calculationsRepository.celsiusResult["ID"], By.ID)
-
-		inputControls.addValueToInput(self.browser, "38", self.calculationsRepository.celsiusInput["ID"])
-		buttonControls.clickOnElement(self.browser, self.calculationsRepository.convertToInchesButton["class"], By.CLASS_NAME)
-		customAssertions.verifyTextContentIsExactly(self.browser, "100.4", self.calculationsRepository.celsiusResult["ID"], By.ID)
-
-		inputControls.addValueToInput(self.browser, "39", self.calculationsRepository.celsiusInput["ID"])
-		buttonControls.clickOnElement(self.browser, self.calculationsRepository.convertToInchesButton["class"], By.CLASS_NAME)
-		customAssertions.verifyTextContentIsExactly(self.browser, "102.2", self.calculationsRepository.celsiusResult["ID"], By.ID)
-
-		inputControls.addValueToInput(self.browser, "40", self.calculationsRepository.celsiusInput["ID"])
-		buttonControls.clickOnElement(self.browser, self.calculationsRepository.convertToFarenheitButton["XPATH"], By.XPATH)
-		customAssertions.verifyTextContentIsExactly(self.browser, "104", self.calculationsRepository.celsiusResult["ID"], By.ID)
-
-		time.sleep(1)
+		# For each element degree conversion result perform the conversion actions and validate the result value
+		for valueTup in valuesToAddVerify:
+			inputControls.addValueToInput(self.browser, valueTup[0], self.calculationsRepository.celsiusInput["CSS"], By.CSS_SELECTOR)
+			buttonControls.clickOnElement(self.browser, self.calculationsRepository.convertToFarenheitButton["CSS"], By.CSS_SELECTOR)
+			customAssertions.verifyTextContentIsExactly(self.browser, valueTup[1], self.calculationsRepository.celsiusResult["CSS"], By.CSS_SELECTOR)
 
 	def testTheClearAllFieldsButton(self):
-		buttonControls.clickOnElement(self.browser, "buttonClearAllFieldsOnCalculationsPage")
-		# to add validations
+		# Click on the 'Clear all inputs' button
+		buttonControls.clickOnElement(self.browser, self.calculationsRepository.clearAllOnThePageButton["ID"])
+		
+		# Create local lists of elements
+		elementInputsForConversion = list(self.elementInputsToVerifyById)
+		elementResultsForConversion = list(self.elementResultsToVerifyById)
+
+		# Remove the last two elements
+		elementInputsForConversion.pop(-1)
+		elementInputsForConversion.pop(-1)
+		elementResultsForConversion.pop(-1)
+		elementResultsForConversion.pop(-1)
+		
+		# For each elementInput in the list of inputs verify that the input is empty
+		for eleInput in elementInputsForConversion:
+			customAssertions.verifyTextValueIsExactly(self.browser, None, eleInput, By.ID)
+			customAssertions.verifyElementExistsAndButIsNotVisible(self.browser, elementResultsForConversion[elementInputsForConversion.index(eleInput)], By.ID)
+
+		# Ensure that the select control is empty
+		selectControls.validateTheSelectedValue(self.browser, None, self.calculationsRepository.listOfCitiesSelect["ID"], By.ID)
+		customAssertions.verifyElementExistsAndButIsNotVisible(self.browser, self.calculationsRepository.listOfCitiesResultTextContainer["CSS"], By.CSS_SELECTOR)
 
 	def testTheSelectListByOptionValue(self, valueToSelect, validateStrings):
-		selectControls.selectOptionByValue(self.browser, valueToSelect, "listOfCitiesSelectControl", By.ID)
-		customAssertions.verifyTextValueIsSimilar(self.browser, validateStrings[0], "#timeInDifferentCities a:first-child", By.CSS_SELECTOR)
-		customAssertions.verifyTextValueIsSimilar(self.browser, validateStrings[1], "#timeInDifferentCities a:nth-child(2)", By.CSS_SELECTOR)
+		# Set a certain value in the select input box (using the visible text of the options)
+		selectControls.selectOptionByValue(self.browser, valueToSelect, self.calculationsRepository.listOfCitiesSelect["ID"], By.ID)
+		# Validate that the proper text is displayed
+		customAssertions.verifyTextValueIsSimilar(self.browser, validateStrings[0], self.calculationsRepository.listOfCitiesResultTextContainer["CSS"] + " a:first-child", By.CSS_SELECTOR)
+		customAssertions.verifyTextValueIsSimilar(self.browser, validateStrings[1], self.calculationsRepository.listOfCitiesResultTextContainer["CSS"] + " a:nth-child(2)", By.CSS_SELECTOR)
 
 	def testTheSelectListByIndex(self, indexToSelect, valueOfOption, validateStrings):
-		selectControls.selectOptionByIndex(self.browser, indexToSelect, valueOfOption, "listOfCitiesSelectControl", By.ID)
-		customAssertions.verifyTextValueIsSimilar(self.browser, validateStrings[0], "#timeInDifferentCities a:first-child", By.CSS_SELECTOR)
-		customAssertions.verifyTextValueIsSimilar(self.browser, validateStrings[1], "#timeInDifferentCities a:nth-child(2)", By.CSS_SELECTOR)
+		# Set a certain value in the select input box (using the index of the options)
+		selectControls.selectOptionByIndex(self.browser, indexToSelect, valueOfOption, self.calculationsRepository.listOfCitiesSelect["ID"], By.ID)
+		# Validate that the proper text is displayed
+		customAssertions.verifyTextValueIsSimilar(self.browser, validateStrings[0], self.calculationsRepository.listOfCitiesResultTextContainer["CSS"] + " a:first-child", By.CSS_SELECTOR)
+		customAssertions.verifyTextValueIsSimilar(self.browser, validateStrings[1], self.calculationsRepository.listOfCitiesResultTextContainer["CSS"] + " a:nth-child(2)", By.CSS_SELECTOR)
